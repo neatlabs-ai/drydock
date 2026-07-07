@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+engines/manifest/data/ioc_local.json
+engines/gantry/data/ioc_local.json
+.venv/
+venv/

@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "name": "MANIFEST seed IOC set",
+    "version": "2026.07.06-2",
+    "note": "Curated, publicly documented supply chain compromises that predate or fall outside the bundled OpenSSF corpus. Three detection layers run together: this seed set (narrative context), the offline malicious-package corpus (200k+ packages), and live OSV lookup (CVEs + newest advisories). Every entry requires a public reference. User additions go in data/ioc_local.json.",
+    "disclaimer": "Verify each entry against its reference before relying on it in an assessment artifact."
+  },
+  "indicators": [
+    {
+      "ecosystem": "npm",
+      "name": "easy-day-js",
+      "versions": "*",
+      "campaign": "Mastra NPM supply chain attack (Sapphire Sleet / BlueNoroff, DPRK)",
+      "date": "2026-06",
+      "summary": "Typosquat of the dayjs library, injected as a malicious dependency into 141 @mastra packages during a 45-minute publish window on 2026-06-17. Install-time payload targeting credentials and cryptocurrency browser extensions.",
+      "reference": "https://www.securityweek.com/north-korean-hackers-blamed-for-mastra-npm-supply-chain-attack/"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "event-stream",
+      "versions": [
+        "3.3.6"
+      ],
+      "campaign": "event-stream / flatmap-stream backdoor",
+      "date": "2018-11",
+      "summary": "Maintainer handoff abused to add flatmap-stream, which carried an encrypted payload targeting the Copay bitcoin wallet build environment.",
+      "reference": "https://github.com/dominictarr/event-stream/issues/116"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "flatmap-stream",
+      "versions": [
+        "0.1.1",
+        "0.1.2"
+      ],
+      "campaign": "event-stream / flatmap-stream backdoor",
+      "date": "2018-11",
+      "summary": "Malicious dependency injected via event-stream 3.3.6; credential/wallet theft payload.",
+      "reference": "https://github.com/dominictarr/event-stream/issues/116"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ua-parser-js",
+      "versions": [
+        "0.7.29",
+        "0.8.0",
+        "1.0.0"
+      ],
+      "campaign": "ua-parser-js account takeover",
+      "date": "2021-10",
+      "summary": "Maintainer NPM account hijacked; malicious versions shipped a cryptominer and credential stealer. CISA issued an alert.",
+      "reference": "https://github.com/faisalman/ua-parser-js/issues/536"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "coa",
+      "versions": [
+        "2.0.3",
+        "2.0.4",
+        "2.1.1",
+        "2.1.3",
+        "3.0.1",
+        "3.1.3"
+      ],
+      "campaign": "coa account takeover",
+      "date": "2021-11",
+      "summary": "Compromised maintainer account published versions carrying the same credential-stealing payload as the ua-parser-js incident.",
+      "reference": "https://github.com/veged/coa/issues/99"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rc",
+      "versions": [
+        "1.2.9",
+        "1.3.9",
+        "2.3.9"
+      ],
+      "campaign": "rc account takeover",
+      "date": "2021-11",
+      "summary": "Compromised maintainer account; malicious versions delivered credential-stealing malware.",
+      "reference": "https://github.com/dominictarr/rc/issues/131"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node-ipc",
+      "versions": [
+        "10.1.1",
+        "10.1.2"
+      ],
+      "campaign": "node-ipc protestware",
+      "date": "2022-03",
+      "summary": "Maintainer added destructive geo-targeted file-overwrite behavior. Integrity-of-supply incident regardless of motive.",
+      "reference": "https://github.com/advisories/GHSA-97m3-w2cp-4xx6"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "colors",
+      "versions": [
+        "1.4.1",
+        "1.4.2",
+        "1.4.44-liberty-2"
+      ],
+      "campaign": "colors.js sabotage",
+      "date": "2022-01",
+      "summary": "Maintainer shipped an infinite-loop denial of service to downstream consumers.",
+      "reference": "https://github.com/advisories/GHSA-5rqg-jm4f-cqx7"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "faker",
+      "versions": [
+        "6.6.6"
+      ],
+      "campaign": "faker.js sabotage",
+      "date": "2022-01",
+      "summary": "Maintainer published a gutted, breaking release as a protest action.",
+      "reference": "https://github.com/advisories/GHSA-5w9c-8mq8-vjmp"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-scope",
+      "versions": [
+        "3.7.2"
+      ],
+      "campaign": "eslint-scope credential theft",
+      "date": "2018-07",
+      "summary": "Compromised maintainer account; postinstall payload exfiltrated .npmrc credentials.",
+      "reference": "https://github.com/eslint/eslint-scope/issues/39"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ctx",
+      "versions": "*",
+      "campaign": "ctx PyPI hijack",
+      "date": "2022-05",
+      "summary": "Expired-domain account takeover; re-published versions exfiltrated environment variables including AWS keys. Package was removed from PyPI - any presence is a finding.",
+      "reference": "https://python-security.readthedocs.io/pypi-vuln/index-2022-05-24-ctx-domain-takeover.html"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "torchtriton",
+      "versions": "*",
+      "campaign": "PyTorch-nightly dependency confusion",
+      "date": "2022-12",
+      "summary": "Malicious PyPI package shadowed an internal PyTorch nightly dependency; exfiltrated SSH keys, environment data, and system information.",
+      "reference": "https://pytorch.org/blog/compromised-nightly-dependency/"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "getcookies",
+      "versions": "*",
+      "campaign": "getcookies / mailparser backdoor",
+      "date": "2018-05",
+      "summary": "Backdoored package inserted into the mailparser dependency chain; enabled remote code execution via crafted HTTP headers. Removed from the registry.",
+      "reference": "https://github.com/nodejs/security-wg/blob/main/incidents/2018/05/getcookies.md"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "electron-native-notify",
+      "versions": "*",
+      "campaign": "electron-native-notify / Agama wallet attack",
+      "date": "2019-06",
+      "summary": "Package published clean, adopted as a dependency of the Agama cryptocurrency wallet, then updated with seed-stealing payload - the patient supply chain pattern. Removed from the registry.",
+      "reference": "https://github.blog/security/supply-chain-security/postmortem-of-the-malicious-event-stream-backdoor/"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "colourama",
+      "versions": "*",
+      "campaign": "colourama typosquat",
+      "date": "2018",
+      "summary": "Typosquat of colorama carrying a Windows cryptocurrency clipboard hijacker. Removed from PyPI - any presence is a finding.",
+      "reference": "https://medium.com/@bertusk/cryptocurrency-clipboard-hijacker-discovered-in-pypi-repository-b66b8a534a8"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "python3-dateutil",
+      "versions": "*",
+      "campaign": "jeIlyfish / python3-dateutil credential theft",
+      "date": "2019-12",
+      "summary": "Typosquat of python-dateutil that pulled a credential-stealing payload via the jeIlyfish (capital-I) package. Removed from PyPI.",
+      "reference": "https://snyk.io/blog/malicious-packages-found-to-be-typo-squatting-in-pypi/"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "jeilyfish",
+      "versions": "*",
+      "campaign": "jeIlyfish / python3-dateutil credential theft",
+      "date": "2019-12",
+      "summary": "Homoglyph squat of jellyfish (capital I for l) hosting SSH/GPG credential-stealing code for nearly a year. Removed from PyPI.",
+      "reference": "https://snyk.io/blog/malicious-packages-found-to-be-typo-squatting-in-pypi/"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ssh-decorate",
+      "versions": "*",
+      "campaign": "ssh-decorate backdoor",
+      "date": "2018-05",
+      "summary": "Compromised release exfiltrated SSH credentials to a remote server. Removed from PyPI.",
+      "reference": "https://medium.com/@bertusk/detecting-cyber-attacks-in-the-python-package-index-pypi-61ab2b585c67"
+    },
+    {
+      "ecosystem": "RubyGems",
+      "name": "rest-client",
+      "versions": [
+        "1.6.10",
+        "1.6.11",
+        "1.6.12",
+        "1.6.13"
+      ],
+      "campaign": "rest-client account takeover",
+      "date": "2019-08",
+      "summary": "Compromised RubyGems account published backdoored versions that fetched and executed remote code and harvested environment credentials.",
+      "reference": "https://github.com/rest-client/rest-client/issues/713"
+    },
+    {
+      "ecosystem": "RubyGems",
+      "name": "strong_password",
+      "versions": [
+        "0.0.7"
+      ],
+      "campaign": "strong_password hijack",
+      "date": "2019-07",
+      "summary": "Hijacked gem version fetched and executed remote code with a smoke-loader style payload.",
+      "reference": "https://withatwist.dev/strong-password-rubygem-hijacked.html"
+    },
+    {
+      "ecosystem": "RubyGems",
+      "name": "bootstrap-sass",
+      "versions": [
+        "3.2.0.3"
+      ],
+      "campaign": "bootstrap-sass backdoor",
+      "date": "2019-03",
+      "summary": "Malicious version published to RubyGems containing a remote code execution backdoor via cookie deserialization.",
+      "reference": "https://snyk.io/blog/malicious-remote-code-execution-backdoor-discovered-in-the-popular-bootstrap-sass-ruby-gem/"
+    }
+  ],
+  "watch_context": [
+    {
+      "campaign": "PolinRider (Contagious Interview, DPRK)",
+      "date": "2025-12 onward, publicized 2026-07",
+      "summary": "162 malicious release artifacts across 108 packages spanning NPM, Packagist, Go modules, and Chrome extensions, delivered via compromised GitHub repositories and maintainer accounts; deploys the DEV#POPPER RAT and OmniStealer. Package names resolve through OSV/Socket advisories in online mode - run online scans while this campaign is active.",
+      "reference": "https://www.securityweek.com/north-korean-hackers-target-open-source-developers-in-supply-chain-attacks/"
+    },
+    {
+      "campaign": "Axios maintainer compromise (DPRK-attributed)",
+      "date": "2026-03",
+      "summary": "Lead maintainer NPM account compromised; malicious packages briefly published delivering a cross-platform RAT. Affected organizations included OpenAI. Specific malicious artifact names/versions resolve via OSV advisories in online mode.",
+      "reference": "https://www.securityweek.com/openai-impacted-by-north-korea-linked-axios-supply-chain-hack/"
+    }
+  ]
+}

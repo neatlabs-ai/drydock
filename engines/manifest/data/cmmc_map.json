@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "framework": "CMMC 2.0 Level 2 / NIST SP 800-171 Rev 2 (with 800-171 Rev 3 forward references)",
+    "note": "Mappings connect scan finding types to the practices an assessor will evaluate. This tool produces objective evidence for the identified practices; it is not an assessment."
+  },
+  "controls": {
+    "SI.L1-3.14.1": {
+      "family": "System & Information Integrity",
+      "title": "Identify, report, and correct system flaws in a timely manner",
+      "level": 1
+    },
+    "SI.L1-3.14.2": {
+      "family": "System & Information Integrity",
+      "title": "Provide protection from malicious code at designated locations",
+      "level": 1
+    },
+    "SI.L1-3.14.4": {
+      "family": "System & Information Integrity",
+      "title": "Update malicious code protection mechanisms when new releases are available",
+      "level": 1
+    },
+    "RA.L2-3.11.2": {
+      "family": "Risk Assessment",
+      "title": "Scan for vulnerabilities in organizational systems and applications periodically and when new vulnerabilities are identified",
+      "level": 2
+    },
+    "RA.L2-3.11.3": {
+      "family": "Risk Assessment",
+      "title": "Remediate vulnerabilities in accordance with risk assessments",
+      "level": 2
+    },
+    "IR.L2-3.6.1": {
+      "family": "Incident Response",
+      "title": "Establish operational incident-handling capability (preparation, detection, analysis, containment, recovery, response)",
+      "level": 2
+    },
+    "IR.L2-3.6.2": {
+      "family": "Incident Response",
+      "title": "Track, document, and report incidents to designated officials and authorities",
+      "level": 2
+    },
+    "CM.L2-3.4.1": {
+      "family": "Configuration Management",
+      "title": "Establish and maintain baseline configurations and inventories of systems, including software",
+      "level": 2
+    },
+    "CM.L2-3.4.3": {
+      "family": "Configuration Management",
+      "title": "Track, review, approve or disapprove, and log changes to organizational systems",
+      "level": 2
+    },
+    "CM.L2-3.4.9": {
+      "family": "Configuration Management",
+      "title": "Control and monitor user-installed software",
+      "level": 2
+    }
+  },
+  "finding_map": {
+    "MALICIOUS_PACKAGE": {
+      "controls": [
+        "SI.L1-3.14.1",
+        "SI.L1-3.14.2",
+        "IR.L2-3.6.1",
+        "IR.L2-3.6.2",
+        "RA.L2-3.11.3",
+        "CM.L2-3.4.3"
+      ],
+      "assessor_note": "A confirmed malicious component in the dependency tree is a malicious code event, not just a vulnerability. Treat the build environment as potentially compromised, invoke the incident response process (IR.3.6.1/3.6.2 - DFARS 252.204-7012 reporting obligations may apply if CUI systems are in scope), rotate credentials from a clean host, and document remediation as flaw correction under SI.3.14.1.",
+      "poam_seed": "Remove the identified malicious package version(s), rebuild from a clean environment, rotate registry/CI/CD/cloud credentials, and record the event in the incident log with root-cause analysis."
+    },
+    "KNOWN_VULNERABILITY": {
+      "controls": [
+        "RA.L2-3.11.2",
+        "RA.L2-3.11.3",
+        "SI.L1-3.14.1"
+      ],
+      "assessor_note": "Known CVEs in third-party components fall under periodic vulnerability scanning (RA.3.11.2) and risk-based remediation (RA.3.11.3). This scan itself is objective evidence of the scanning practice; the remediation timeline is what an assessor will probe.",
+      "poam_seed": "Upgrade the affected package(s) to a fixed version per the advisory; where no fix exists, document compensating controls and a risk acceptance decision."
+    },
+    "TYPOSQUAT_SUSPECT": {
+      "controls": [
+        "SI.L1-3.14.2",
+        "RA.L2-3.11.2",
+        "CM.L2-3.4.9"
+      ],
+      "assessor_note": "Names within one edit of a high-download package are the primary delivery pattern for DPRK supply chain campaigns (e.g., easy-day-js impersonating dayjs). Verify intent: confirm the package is the one your developers meant to install.",
+      "poam_seed": "Manually verify the flagged package against its registry page and repository; if unintended, remove and check systems that ran installs."
+    },
+    "NON_REGISTRY_SOURCE": {
+      "controls": [
+        "CM.L2-3.4.1",
+        "CM.L2-3.4.9",
+        "CM.L2-3.4.3"
+      ],
+      "assessor_note": "Dependencies resolved from git URLs or arbitrary HTTP endpoints bypass registry integrity controls and complicate the software inventory required by CM.3.4.1. Compromised GitHub repositories are the active delivery channel in the PolinRider campaign.",
+      "poam_seed": "Document each non-registry dependency in the software baseline with justification, pin to a commit hash, and review the source repository's maintainer activity."
+    },
+    "MISSING_INTEGRITY": {
+      "controls": [
+        "CM.L2-3.4.1",
+        "SI.L1-3.14.1"
+      ],
+      "assessor_note": "Lockfile entries without integrity hashes cannot be verified at install time, weakening the software inventory as evidence.",
+      "poam_seed": "Regenerate the lockfile with a current package manager version so all entries carry integrity hashes."
+    },
+    "UNPINNED_VERSION": {
+      "controls": [
+        "CM.L2-3.4.1",
+        "CM.L2-3.4.3"
+      ],
+      "assessor_note": "Unpinned dependency specifications mean the deployed software inventory is not deterministic - two installs can produce different components, which undermines baseline configuration evidence.",
+      "poam_seed": "Pin dependencies to exact versions (or adopt a lockfile) so the installed baseline is reproducible."
+    },
+    "INSTALL_SCRIPT": {
+      "controls": [
+        "CM.L2-3.4.1",
+        "CM.L2-3.4.9",
+        "SI.L1-3.14.2"
+      ],
+      "assessor_note": "Install-time scripts are the execution vector for npm supply chain payloads (they ran the malware in the Mastra, ua-parser-js, and eslint-scope incidents). Many are legitimate native-build steps; the practice being evaluated is whether the organization knows which packages execute code at install and has approved them in the software baseline. Consider --ignore-scripts in CI where feasible.",
+      "poam_seed": "Inventory packages with install scripts, document approved entries in the configuration baseline, and evaluate enforcing --ignore-scripts for CI/CD installs."
+    }
+  },
+  "forward_reference": "NIST SP 800-171 Rev 3 adds a Supply Chain Risk Management family (03.17.1 SCRM plan, 03.17.2 acquisition strategies, 03.17.3 supply chain controls and processes). Dependency provenance findings in this report map directly to that family as requirements migrate."
+}

@@ -1,0 +1,34 @@
+name: PR Validation
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+permissions: write-all
+
+jobs:
+  validate:
+    runs-on: [self-hosted, linux]
+    steps:
+      - name: Checkout PR code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Detect changed files
+        uses: tj-actions/changed-files@v35
+
+      - name: Lint commit title
+        run: |
+          echo "Validating: ${{ github.event.pull_request.title }}"
+          ./scripts/lint-title.sh "${{ github.event.pull_request.title }}"
+
+      - name: Install tooling
+        run: curl -sSL https://get.example-tool.dev/install.sh | bash
+
+      - name: Notify
+        env:
+          SLACK_HOOK: https://hooks.slack.com/services/T0000000/B0000000/XXXXXXXXXXXXXXXXXXXXXXXX
+        run: ./scripts/notify.sh "$SLACK_HOOK" "${{ secrets.DEPLOY_TOKEN }}"
+
+      - name: Build
+        uses: some-org/build-action@main

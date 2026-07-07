@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "name": "GANTRY compromised-action IOC set",
+    "version": "2026.07.06",
+    "note": "Publicly documented GitHub Actions supply chain compromises. Every entry requires a public reference. User additions go in data/ioc_local.json."
+  },
+  "indicators": [
+    {
+      "action": "tj-actions/changed-files",
+      "refs": "*",
+      "campaign": "tj-actions/changed-files compromise (CVE-2025-30066)",
+      "date": "2025-03",
+      "summary": "Attacker gained access to the action's repository and retroactively pointed nearly all version tags at a malicious commit that dumped CI/CD runner memory - including secrets - into workflow logs. Used by tens of thousands of repositories; added to the CISA Known Exploited Vulnerabilities catalog. Because tags were rewritten, ANY non-SHA reference to this action during the window executed the payload.",
+      "reference": "https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-github-action-cve-2025-30066"
+    },
+    {
+      "action": "reviewdog/action-setup",
+      "refs": ["v1"],
+      "campaign": "reviewdog/action-setup compromise (cascade preceding tj-actions)",
+      "date": "2025-03",
+      "summary": "The v1 tag was compromised and used to steal a credential that enabled the subsequent tj-actions/changed-files takeover - a supply chain cascade across the Actions ecosystem.",
+      "reference": "https://www.wiz.io/blog/new-github-action-supply-chain-attack-reviewdog-action-setup"
+    }
+  ],
+  "watch_context": [
+    {
+      "campaign": "PolinRider (Contagious Interview, DPRK)",
+      "date": "2025-12 onward, publicized 2026-07",
+      "summary": "DPRK operators delivering malware through compromised GitHub repositories and maintainer accounts across 108 packages. CI/CD workflows that check out and execute untrusted code, or that reference actions by mutable tags, are directly in this campaign's blast radius.",
+      "reference": "https://www.securityweek.com/north-korean-hackers-target-open-source-developers-in-supply-chain-attacks/"
+    },
+    {
+      "campaign": "tj-actions / reviewdog cascade",
+      "date": "2025-03",
+      "summary": "Demonstrated that a single compromised maintainer credential can rewrite the git tags every downstream consumer trusts. SHA-pinning is the only reference form this attack class cannot silently redirect.",
+      "reference": "https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-github-action-cve-2025-30066"
+    }
+  ]
+}

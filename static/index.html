@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRYDOCK — Full-Hull Repository Auditor</title>
+<!-- No external resources: DRYDOCK's UI makes zero network requests.
+     Locally-installed Fraunces/Inter Tight/JetBrains Mono are used when present;
+     system fonts otherwise. -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="rail" aria-hidden="true">NEATLABS · FULL-HULL REPOSITORY AUDIT · NEATLABS · FULL-HULL REPOSITORY AUDIT · NEATLABS · FULL-HULL REPOSITORY AUDIT</div>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <div class="eyebrow"><span class="tile">Su</span> SUPPLY CHAIN · DIB / CMMC TOOLING · MANIFEST + GANTRY ENGINES</div>
+      <h1>DRYDOCK</h1>
+      <p class="dek">Pull the whole vessel out of the water. Drop a lockfile, a workflow, an SBOM — or your entire repo as a zip — and get one repository verdict mapped to the NIST SP&nbsp;800-171 practices a CMMC assessor will ask about.</p>
+    </div>
+    <div class="masthead-meta" id="meta-chip">
+      <div class="meta-line">OFFLINE CORPUS <span id="corpus-count">—</span> MALICIOUS PKGS</div>
+      <div class="meta-line">DEP SEED <span id="seed-version">—</span> · PIPELINE IOC <span id="ioc-version">—</span></div>
+      <div class="meta-line">ZERO-CUSTODY · PARSED IN MEMORY</div>
+      <div class="meta-line">SECURITY 360, LLC DBA NEATLABS™</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="intake" id="intake">
+    <div class="intake-grid">
+      <div class="dropzone" id="dropzone" tabindex="0" role="button"
+           aria-label="Drop a lockfile, workflow, SBOM, or repo zip here, or press Enter to browse">
+        <div class="dz-glyph" aria-hidden="true">⚓</div>
+        <div class="dz-title">Drop anything from the repo</div>
+        <div class="dz-sub">lockfile · workflow · SBOM · or the whole repo as a .zip — nothing is stored server-side</div>
+        <div class="dz-formats">DEPENDENCIES: package-lock.json · yarn.lock · pnpm-lock.yaml · requirements.txt · poetry.lock · Pipfile.lock · go.sum/go.mod · composer.lock · Gemfile.lock · Cargo.lock · NuGet · CycloneDX/SPDX SBOM<br>PIPELINE: .github/workflows/*.yml · composite action.yml<br>REPO ZIP: both engines run, one verdict</div>
+        <input type="file" id="file-input" hidden>
+      </div>
+
+      <div class="paste-panel">
+        <label class="paste-label" for="paste-area">Or paste manifest / workflow contents</label>
+        <textarea id="paste-area" spellcheck="false"
+          placeholder='{"lockfileVersion": 3, ...}   —or—   on: pull_request_target ...'></textarea>
+        <div class="intake-controls">
+          <label class="toggle">
+            <input type="checkbox" id="online-toggle" checked>
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-text">Online advisory lookup <span class="toggle-hint">(dependency engine only — name/version pairs)</span></span>
+          </label>
+          <button class="btn-run" id="run-btn">Run audit</button>
+        </div>
+      </div>
+    </div>
+    <div class="intake-status" id="intake-status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="results" id="results" hidden>
+    <div class="verdict-banner" id="verdict-banner">
+      <div class="vb-label" id="verdict-label"></div>
+    </div>
+    <p class="verdict-guidance" id="verdict-guidance"></p>
+
+    <div class="statrow" id="statrow"></div>
+
+    <div class="results-actions">
+      <button class="btn-ghost" id="export-html">Download evidence report (HTML)</button>
+      <button class="btn-ghost" id="export-json">Download JSON</button>
+      <button class="btn-ghost" id="print-report">Print / save as PDF</button>
+      <button class="btn-ghost" id="new-scan">New audit</button>
+    </div>
+
+    <div id="dep-section" hidden>
+      <div class="engine-h">Dependency exposure <span class="engine-tag">MANIFEST ENGINE</span></div>
+      <div class="engine-sub" id="dep-sub"></div>
+      <div id="dep-findings"></div>
+    </div>
+
+    <div id="pipe-section" hidden>
+      <div class="engine-h">Pipeline security <span class="engine-tag">GANTRY ENGINE</span></div>
+      <div class="engine-sub" id="pipe-sub"></div>
+      <div id="pipe-findings"></div>
+      <h2 class="section-h">Action inventory <span class="section-sub">CM.L2-3.4.1 software inventory evidence</span></h2>
+      <div class="inv-wrap"><table class="inv-table" id="inv-table"></table></div>
+    </div>
+
+    <h2 class="section-h">Practices implicated <span class="section-sub">CMMC 2.0 Level 2 / NIST SP 800-171 r2 · both engines</span></h2>
+    <div class="control-grid" id="control-grid"></div>
+    <p class="forward-ref" id="forward-ref"></p>
+
+    <h2 class="section-h">Active campaign context</h2>
+    <div id="watch-list"></div>
+
+    <p class="disclaimer">DRYDOCK is a screening tool that produces objective evidence for vulnerability-scanning, configuration-management, and least-privilege practices; it is not an assessment and does not assert compliance. Verify findings against the linked references before including them in assessment artifacts.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>DRYDOCK · Security 360, LLC DBA NEATLABS™ · Founded 2012 · VOSB</span>
+  <span class="foot-right">Tech that speaks assessor</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# CUI processing pipeline
+requests==2.31.0
+ctx==0.1.2
+torchtriton==2.0.0
+pandas==2.1.4
+flask
